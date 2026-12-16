@@ -13,6 +13,6 @@ struct OmniRetroApp: App {
             ContentView()
                 .preferredColorScheme(.dark)
         }
-        .modelContainer(for: RetroGame.self)
+        .modelContainer(for: [RetroGame.self, FantasyCart.self])
     }
 }

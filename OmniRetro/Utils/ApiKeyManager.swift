@@ -76,6 +76,18 @@ class ApiKeyManager {
     func has(key: String) -> Bool {
         return get(key: key) != nil
     }
+
+    /// Store a key at runtime, for values the user enters in the app.
+    @discardableResult
+    func set(key: String, value: String) -> Bool {
+        return save(key: key, value: value)
+    }
+
+    /// Remove a key from the Keychain.
+    @discardableResult
+    func remove(key: String) -> Bool {
+        return delete(key: key)
+    }
     
     // MARK: - Private Methods
     

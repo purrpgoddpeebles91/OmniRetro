@@ -48,12 +48,47 @@ Computers: `dos` `c64` `amiga`
 ## Fantasy consoles are not cores
 
 TIC-80, LIKO-12, LowRes NX, Pixel Vision 8 and similar systems are not
-libretro cores and cannot be dropped into this registry. Each is its own
-JavaScript runtime with its own API, cartridge format and boot sequence. They
-belong behind a separate runtime contract (boot, load cart, reset, capture,
-input mapping) served from the same local server, and the app will treat them
-as a distinct family rather than pretending they are emulators.
-See [_docs/ROADMAP-NOTES.md](_docs/ROADMAP-NOTES.md).
+libretro cores and cannot be dropped into the registry above. Each is its own
+JavaScript runtime with its own API, cartridge format and boot sequence, so they
+live in `FantasyCatalog` behind a separate host contract.
+
+There are roughly **46 fantasy consoles/computers in existence**, not 40+
+runnable ones. The catalogue records all of them honestly, split by how they can
+actually run:
+
+| Host | Meaning | Count |
+| --- | --- | --- |
+| `bundled` | Runtime written into the app, works offline | CHIP-8 |
+| `web` | Official browser player loaded in the runtime host | ~33 |
+| `commercial` | Paid, redistribution forbidden (PICO-8, Picotron, BASIC8…) | 6 |
+| `desktopOnly` | No web runtime exists | 7 |
+
+Only CHIP-8 ships as a genuine built-in interpreter, because it is the one
+fantasy console whose specification is small enough to implement correctly here
+with no dependency on someone else's CDN. Everything in the `web` tier runs the
+vendor's own runtime inside the same player shell, which is what the vendor
+supports and what stays correct as their runtime updates.
+
+Any console listed as `commercial` or `desktopOnly` says so in the UI instead of
+presenting a dead button.
+
+## RetroAchievements
+
+`RetroAchievements.swift` talks to the Web API with the user's own username and
+web API key, held in the keychain. It maps each system to its RA console id,
+lists games that have achievement sets, and reads per-game progress through
+`API_GetGameInfoAndUserProgress.php`.
+
+Two limits worth stating plainly:
+
+1. **Unlocks are read, not written.** EmulatorJS has no rcheevos integration,
+   so the core never evaluates achievement memory. The app shows what the user
+   has already earned and their completion, but it cannot award a new
+   achievement from gameplay. Real unlocking needs rcheevos compiled into the
+   core, which EmulatorJS does not ship.
+2. **Matching is by title.** RA identifies games by ROM hash. The app fuzzy-
+   matches title against the console's game list, which is good but not exact;
+   a mismatched dump can pick the wrong set.
 
 ## Legal
 

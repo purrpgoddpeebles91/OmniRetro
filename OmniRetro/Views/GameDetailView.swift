@@ -47,6 +47,8 @@ struct GameDetailView: View {
 
                 infoCard
 
+                AchievementsView(game: game)
+
                 if game.hasSaveState {
                     sessionCard
                 }

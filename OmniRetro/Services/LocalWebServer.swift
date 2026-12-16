@@ -27,6 +27,13 @@ final class LocalWebServer {
         set { lock.withLock { _session = newValue } }
     }
 
+    /// Set by a fantasy runtime before loading its page.
+    private var _fantasySession: FantasySession?
+    var fantasySession: FantasySession? {
+        get { lock.withLock { _fantasySession } }
+        set { lock.withLock { _fantasySession = newValue } }
+    }
+
     private(set) var port: UInt16 = 0
     private var isStarting = false
 
@@ -158,6 +165,20 @@ final class LocalWebServer {
             }
             if parts == ["health"] {
                 send(status: 200, contentType: "text/plain", body: Data("ok".utf8), on: connection)
+                return
+            }
+            if parts == ["fantasy", "chip8"] {
+                let fantasy = fantasySession
+                send(status: 200, contentType: "text/html; charset=utf-8",
+                     body: Data(Chip8Page.html(
+                        cartFileName: fantasy?.cartFileName,
+                        title: fantasy?.title ?? "CHIP-8"
+                     ).utf8), on: connection)
+                return
+            }
+            if let name = named("cart") {
+                serveFile(CartStore.url(forFileName: name),
+                          contentType: "application/octet-stream", on: connection)
                 return
             }
             if let name = named("rom") {
