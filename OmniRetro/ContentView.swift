@@ -4,23 +4,15 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "checkmark.seal.fill")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-                .font(.title)
-                .padding()
-            Text("Hello, world!")
-                .font(.title)
-                .padding()
-        }
-        .padding()
+        LibraryView()
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: RetroGame.self, inMemory: true)
 }
