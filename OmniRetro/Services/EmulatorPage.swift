@@ -68,9 +68,12 @@ enum EmulatorPage {
           };
           window.EJS_Buttons = {
             playPause: false, restart: false, mute: false, settings: false,
-            fullscreen: false, saveState: false, loadState: false,
+            fullscreen: false,
+            // Kept enabled so the DOM controls exist for the native save call;
+            // the menu bar itself is hidden with CSS below.
+            saveState: true, loadState: true,
             screenRecord: false, gamepad: false, cheat: false, volume: false,
-            saveSavFiles: false, loadSavFiles: false, quickSave: false,
+            saveSavFiles: true, loadSavFiles: true, quickSave: false,
             quickLoad: false, screenshot: false, cacheManager: false,
             exitEmulation: false
           };
@@ -132,10 +135,16 @@ enum EmulatorPage {
 
           window.omniSaveState = function () {
             try {
-              var bar = document.querySelector('.ejs_menu_bar');
-              var btn = document.querySelector('[data-ejs-tooltip="Save State"], #save_state_btn');
-              if (btn) { btn.click(); return true; }
-              if (window.EJS_emulator && window.EJS_emulator.saveSaveFiles) { return true; }
+              var selectors = [
+                '[data-ejs-tooltip="Save State"]',
+                '#save_state_btn',
+                '.ejs_save_state',
+                '[title="Save State"]'
+              ];
+              for (var i = 0; i < selectors.length; i++) {
+                var btn = document.querySelector(selectors[i]);
+                if (btn) { btn.click(); return true; }
+              }
               return false;
             } catch (e) { return false; }
           };
