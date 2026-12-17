@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101116">
+    <meta name="description" content="A browser-based retro game library and emulator frontend.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>OmniRetro</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="OmniRetro home">Omni<span>Retro</span></a>
+      <nav aria-label="Main navigation">
+        <button class="nav-button active" data-view="library">Library</button>
+        <button class="nav-button" data-view="fantasy">Fantasy</button>
+        <button class="nav-button" data-view="settings">Settings</button>
+      </nav>
+      <button id="install-button" class="quiet-button" hidden>Install app</button>
+    </header>
+
+    <main>
+      <section id="library-view" class="view active">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR LOCAL GAME SHELF</p><h1>OmniRetro</h1>
+            <p class="muted"><span id="system-count"></span> systems · <span id="game-count">0</span> games</p></div>
+          <label class="primary-button">＋ Add games<input id="rom-picker" type="file" multiple hidden></label>
+        </div>
+        <div class="toolbar">
+          <input id="game-search" type="search" placeholder="Search your library" aria-label="Search games">
+          <select id="system-filter" aria-label="Filter by system"><option value="">All systems</option></select>
+        </div>
+        <p id="library-message" class="muted"></p>
+        <div id="game-grid" class="game-grid"></div>
+        <section class="catalog-section">
+          <div class="section-heading"><div><p class="eyebrow">BROWSE THE CATALOG</p><h2>Systems</h2></div>
+            <select id="import-system" aria-label="Choose a system before importing">
+              <option value="">Detect from file</option>
+            </select>
+          </div>
+          <p class="muted">Pick a system first for ambiguous file types such as .cue, .iso, .chd, .zip and .bin.</p>
+          <div id="system-grid" class="system-grid"></div>
+        </section>
+      </section>
+
+      <section id="fantasy-view" class="view">
+        <div class="page-heading"><div><p class="eyebrow">SMALL WORLDS, BIG IDEAS</p><h1>Fantasy consoles</h1>
+          <p class="muted">CHIP-8 runs in the app; web entries open their creators' players.</p></div>
+          <label class="primary-button">＋ Add .ch8<input id="chip8-picker" type="file" accept=".ch8,.8o,.c8" hidden></label>
+        </div>
+        <h2>Cartridges</h2><div id="cart-grid" class="game-grid"></div>
+        <h2>Runnable here</h2><div id="fantasy-grid" class="system-grid"></div>
+        <h2>Catalogued, not runnable here</h2><div id="unavailable-list" class="unavailable-list"></div>
+      </section>
+
+      <section id="settings-view" class="view">
+        <div class="page-heading"><div><p class="eyebrow">YOUR DEVICE, YOUR SETTINGS</p><h1>Settings</h1></div></div>
+        <article class="panel">
+          <h2>RetroAchievements</h2>
+          <p class="muted">Credentials stay in this browser on this device. The browser app can show progress; it cannot unlock achievements.</p>
+          <form id="ra-form">
+            <label>Username<input id="ra-username" autocomplete="username" required></label>
+            <label>Web API key<input id="ra-key" type="password" autocomplete="off" required></label>
+            <div class="button-row"><button class="primary-button" type="submit">Save credentials</button>
+              <button id="ra-disconnect" class="quiet-button" type="button">Disconnect</button></div>
+          </form>
+          <p id="ra-status" class="muted" role="status"></p>
+        </article>
+        <article class="panel">
+          <h2>Browser play</h2>
+          <p class="muted">Keyboard, touch controls and standard gamepads are supported. EmulatorJS cores load from its CDN, so gameplay needs an internet connection. Your ROM files and saves stay in this browser's IndexedDB.</p>
+          <label class="setting-row">Screen effect
+            <select id="screen-effect"><option value="none">Pixel crisp</option><option value="scanlines">Scanlines</option><option value="soft">Soft</option></select>
+          </label>
+          <button id="clear-library" class="danger-button">Delete local library and saves</button>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="player-dialog" class="player-dialog">
+      <div class="player-header">
+        <div><strong id="player-title">Loading game…</strong><small id="player-system"></small></div>
+        <div class="player-actions">
+          <button id="pause-game" aria-label="Pause or resume">Ⅱ</button>
+          <button id="save-state" aria-label="Save state">Save</button>
+          <button id="fullscreen-game" aria-label="Fullscreen">⛶</button>
+          <button id="close-player" aria-label="Close game">✕</button>
+        </div>
+      </div>
+      <div id="player-stage">
+        <div id="game"></div>
+        <div id="crt-overlay" aria-hidden="true"></div>
+      </div>
+      <div id="touch-controls" class="touch-controls" aria-label="Touch controls"></div>
+      <p id="player-status" class="player-status" role="status"></p>
+    </dialog>
+
+    <dialog id="detail-dialog" class="detail-dialog">
+      <button id="close-detail" class="dialog-close" aria-label="Close">✕</button>
+      <div id="detail-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

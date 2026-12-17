@@ -6,6 +6,51 @@ Every system in the app maps to a real, working core from
 [EmulatorJS](https://github.com/EmulatorJS/EmulatorJS). Nothing in the system
 list is decorative: if a core is not shipped by EmulatorJS, it is not in the app.
 
+## Try it in a browser
+
+**[Open the OmniRetro browser app](https://purrpgoddpeebles91.github.io/OmniRetro/)**
+
+The Pages deployment starts after the `Deploy browser app to GitHub Pages` workflow
+has run on `main`. On iPhone or iPad, open the link in Safari and choose **Share →
+Add to Home Screen** to install the PWA. EmulatorJS cores load from its CDN, so
+gameplay needs an internet connection.
+
+The browser app stores imported ROMs, CHIP-8 cartridges, save states and battery
+saves locally in that browser's IndexedDB. They are not uploaded or synchronized.
+The web player includes keyboard, touch and standard gamepad input, fullscreen,
+screen effects, and the same RetroAchievements read-only progress lookup. As in
+the iOS app, achievement matching is by title and cannot unlock achievements.
+Use **Settings** to save your own RetroAchievements credentials; they remain in
+that browser's local storage and are not protected by the iOS Keychain.
+
+The browser version can also run as a Node.js service. To deploy it, connect this
+repository to Render and create a Blueprint from `render.yaml`; Render will give
+the service its own URL. **[Deploy the Node.js host on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fpurrpgoddpeebles91%2FOmniRetro)**.
+For local development, run `npm start` and open `http://localhost:3000`. That Node
+host sends the cross-origin isolation headers needed for threaded WebAssembly
+cores and provides `/healthz`. GitHub Pages cannot set those headers, so some
+cores may run more slowly or lack threaded execution there. The ROMs and saves
+remain in the browser in either deployment.
+
+The fantasy tab opens vendor-hosted runtimes in a new tab; those external services
+have their own availability, controls and content. CHIP-8 cartridges use `.ch8`,
+`.8o`, or `.c8` files. Commercial and desktop-only catalog entries are shown as
+unavailable rather than bundled.
+
+## Install the iOS app through TestFlight
+
+The repository includes a manually triggered `Upload iOS build to TestFlight`
+workflow. TestFlight distribution requires an Apple Developer Program account,
+an App Store Connect app record, a unique bundle identifier, and these GitHub
+Actions secrets: `ASC_PRIVATE_KEY` (the `.p8` contents), `ASC_KEY_ID`,
+`ASC_ISSUER_ID`, and `APPLE_TEAM_ID`. Change the placeholder bundle identifier
+in the Xcode project to one registered to your team before running it. Then open
+**Actions → Upload iOS build to TestFlight → Run workflow**. Apple must process
+the upload before testers can install it.
+
+The web app is a separate browser implementation; it does not install or replace
+the signed native iOS app.
+
 ## How it runs
 
 EmulatorJS cores are Emscripten builds of libretro cores, compiled to

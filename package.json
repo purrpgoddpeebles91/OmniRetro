@@ -1,0 +1,14 @@
+{
+  "name": "omniretro-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check web/app.js && node --check web/catalog.js"
+  }
+}
