@@ -10,10 +10,11 @@ list is decorative: if a core is not shipped by EmulatorJS, it is not in the app
 
 **[Open the OmniRetro browser app](https://purrpgoddpeebles91.github.io/OmniRetro/)**
 
-The Pages deployment starts after the `Deploy browser app to GitHub Pages` workflow
-has run on `main`. On iPhone or iPad, open the link in Safari and choose **Share →
-Add to Home Screen** to install the PWA. EmulatorJS cores load from its CDN, so
-gameplay needs an internet connection.
+The first Pages deployment requires **Settings → Pages → Build and deployment →
+Source: GitHub Actions**. Then run the `Deploy browser app to GitHub Pages`
+workflow on `main`. On iPhone or iPad, open the link in Safari and choose
+**Share → Add to Home Screen** to install the PWA. EmulatorJS cores load from
+its CDN, so gameplay needs an internet connection.
 
 The browser app stores imported ROMs, CHIP-8 cartridges, save states and battery
 saves locally in that browser's IndexedDB. They are not uploaded or synchronized.
